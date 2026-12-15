@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survival Utilities Field Guide • Minecraft 26.4</title>
+<meta name="description" content="Search 50 crafting recipes, learn how to use every Survival Utilities item, and calculate uncrafter returns. Includes Inventory Manager and Private Beds.">
+<meta property="og:title" content="Survival Utilities Field Guide">
+<meta property="og:description" content="Find a crafting grid, plan a portal route or check what your uncrafter will return.">
+<meta property="og:image" content="https://zrandrews-achesmakes.github.io/survival-utilities-guide/assets/workshop.png">
+<meta name="theme-color" content="#0a191a">
+<link rel="icon" href="assets/home_charm_bound.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/jersey10.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="content.js"></script>
+<script defer src="icons.js"></script>
+<script defer src="guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to guide</a>
+<header><div class="wrap bar">
+<a class="brand" href="#recipes" aria-label="Survival Utilities home"><img src="assets/home_charm_bound.png" alt="" width="38" height="38">SURVIVAL UTILITIES</a>
+<nav aria-label="Field guide"><a href="#recipes">Recipes</a><a href="#items">Items</a><a href="#skills">Skills &amp; tips</a><a href="#recovery">Uncrafter</a></nav>
+<a href="#saved" id="saved"><span aria-hidden="true">★</span> Saved <b>0</b></a>
+</div></header>
+<div class="hero"><div class="wrap">
+<div class="eyebrow"><i></i> Minecraft Java <b>◆</b> Fabric 26.4 <b>◆</b> v0.14.0</div>
+<h1>Survival Utilities<br><em>Field Guide</em></h1>
+<form role="search" id="find">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+<input type="search" aria-label="Search the entire guide" placeholder="Search items, ingredients and how-tos…" autocomplete="off" id="query">
+<kbd>/</kbd><button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+</form>
+</div></div>
+<main class="wrap" id="main" tabindex="-1">
+<div class="title"><h2 id="heading">Crafting recipes</h2><span id="total" role="status"></span><i></i>
+<button id="sort" hidden></button></div>
+<div id="filters" aria-label="Filter by category"></div>
+<div id="body"></div>
+<noscript>Enable JavaScript to display the full catalog and recovery calculator. In Minecraft, craft a Survival Utilities Guide by placing a book directly above paper in the crafting grid, then right-click it in the air.</noscript>
+</main>
+<footer><div class="wrap"><span>Survival Utilities · 0.14.0</span>
+<a href="https://zrandrews-achesmakes.github.io/keeper-field-guide/">Keeper guide ↗</a><a href="https://zrandrews-achesmakes.github.io/airships-field-guide/">Airships guide ↗</a>
+<a href="assets/Inventory-Manager-MIT.txt">Artwork credits</a><a href="#top" id="back">Back to top ↑</a></div></footer>
+<dialog id="detail" aria-labelledby="detailName"><div id="inside"></div></dialog>
+<div role="status" id="toast" hidden></div>
+</body></html>
