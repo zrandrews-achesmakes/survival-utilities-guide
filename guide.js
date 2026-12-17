@@ -39,6 +39,22 @@
   return `<article class="lesson" id="tip-${id}"><div class="row">${icon(keys[0])}<h3>${title}</h3></div><p>${a}</p><p>${b}</p><div class="links">${keys.map(link).join('')}${id==='salvage'?calcLink:''}</div></article>`
  }
  const calcLink='<a class="pill" href="#recovery">Calculate returns →</a>';
+ function tankPreview(){
+  return `<div class="tank-demo">
+   ${icon('xp_storage')}
+   <div><label for="tank-points">Tank preview <output id="tank-count" for="tank-points"></output></label>
+   <input id="tank-points" type="range" min="0" max="1395" value="930" step="1">
+   <div id="tank-state"></div></div></div>`;
+ }
+ function updateTank(){
+  const points=Number($('#tank-points').value);
+  const fill=points?Math.max(1,Math.floor(points*15/1395)):0;
+  const tank=$('.tank-demo .tank');
+  tank.style.setProperty('--level',fill*100/15+'%');
+  tank.classList.toggle('idle',points===0);
+  $('#tank-count').textContent=points.toLocaleString('en-US')+' / 1,395 XP';
+  $('#tank-state').textContent='Light '+Math.min(14,fill)+' · Redstone '+(fill===15?'1 · Full':'0');
+ }
  function details(k){
   const d=catalog[k];
   const uses=order.filter(i=>catalog[i].grid?.includes(d.id));
@@ -48,10 +64,16 @@
   <h4>${d.grid?'How to use it':'How it works'}</h4>
   ${k==='home_charm'?`<div class="states">${['Unbound','Bound','Locked'].map((v,i)=>`<span>${icon(['home_charm','home_charm_bound','home_charm_bound_locked'][i])}${v}</span>`).join('')}</div>`:''}
   ${d.tips.map(s=>`<p>${s}</p>`).join('')}
+  ${k==='xp_storage'?tankPreview()+`<p>Drag to preview the default settings. The green level rises with stored XP. The tank gives off up to level 14 light and emits a redstone signal only when full.</p>
+  <details class="tank-settings"><summary>Server settings</summary>
+  <p>Edit <code>config/survivalutilities.json</code> and restart the server. In single-player, edit your local file and restart the game.</p>
+  <p><code>xpStorageCapacity</code> defaults to 1,395 XP points. Use a whole number from 1 to 2,147,483,647. If you reduce the limit below the stored amount, withdraw enough to go below the new limit before depositing more.</p>
+  <p><code>xpStorageRedstonePower</code> defaults to 1. Choose a strength from 0 to 15. Set it to 0 to disable the full signal.</p></details>`:''}
   ${uses.length?`<h4>Used to make</h4><div class="links">${uses.map(link).join('')}</div>`:''}
-  <div class="links">${related.join('')}${k.endsWith('_uncrafter')?calcLink:''}</div>
+  <div class="links">${k.endsWith('_xp_recycler')?link('xp_storage'):''}${related.join('')}${k.endsWith('_uncrafter')?calcLink:''}</div>
   <div class="end"><code>${d.id}</code><button id="copy">Copy link</button></div><div id="flash" role="status" hidden></div>`;
   $('#close').onclick=()=>dialog.close();
+  if(k==='xp_storage'){$('#tank-points').oninput=updateTank;updateTank()}
   $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);message('Link copied')}catch{message('Copy the address from your browser.')}};
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;applyVariants()
@@ -86,7 +108,7 @@
   $('#sort').textContent=az?'↓ A–Z':q?'↓ Relevance':'↓ Featured';
   const words=q.split(/\s+/),matches=s=>words.every(w=>norm(s).includes(w));
   let all=order.filter(k=>mode==='recipes'?catalog[k].grid:mode==='saved'?saved.has(k):!['skills','recovery'].includes(mode));
-  if(q)all=all.filter(k=>{const d=catalog[k];return matches([d.name,d.id,d.group,d.short,...d.tips,...(d.grid||[]).filter(Boolean).map(name)].join(' '))});
+  if(q)all=all.filter(k=>{const d=catalog[k];return matches([d.name,d.id,d.group,d.short,...d.tips,...(d.grid||[]).filter(Boolean).map(name),k==='xp_storage'?'XP tank redstone signal light capacity server settings xpStorageCapacity xpStorageRedstonePower':''].join(' '))});
   if(az)all.sort((a,b)=>name(a).localeCompare(name(b)));
   else if(q)all.sort((a,b)=>Number(matches(name(b)))-Number(matches(name(a))));
   const keys=all.filter(k=>category==='All'||catalog[k].group===category);

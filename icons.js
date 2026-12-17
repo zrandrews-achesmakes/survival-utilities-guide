@@ -9,6 +9,8 @@ function box(top,left,right,low=false){
 const stone=shape('#b7c4d0','M2 5h4v-2h5v2h3v7h-3v2H5v-2H2Z')+shape('#72818f','M3 9h4v2h6v1h-3v1H5v-2H3Z');
 function art(k){
  if(k.includes(':'))k=k.split(':')[1];
+ if(k==='xp_storage')return '<span class="tank box"><i></i><i></i><i></i></span>';
+ if(k==='glass')return '<span class="glass box"><i></i><i></i><i></i></span>';
  if(k.endsWith('_bed')){
   const c=colors[k.replace('_private','').slice(0,-4)];
   return svg(shape('#663e23','M1 6h14v7h-2v-2H3v2H1z')+shape('#ce9252','M1 9h14v2H1z')+shape(c,'M1 7h2V5h10v1h2v4H1z')+shape('#fff4db','M2 7h1V5h4v3H2z')+shape('#ffffff65','M7 5h6v2H7z')+(k.includes('private')?shape('#b88044','M0 3h2v8H0zM2 3h2v2H2z'):''))

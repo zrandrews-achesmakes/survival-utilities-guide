@@ -2,13 +2,13 @@
 const groups={
  Travel:['home_charm','portal_pad','portal_key','key_ring'],
  Tools:['omni_tool','iron_omni_tool','quarry_pickaxe','iron_quarry_pickaxe','deep_digger','iron_deep_digger','harvester_hoe','diamond_harvester_hoe','spawner_wrench','tanning_rack','bridge_builder'],
- Storage:['magnet_hopper','item_magnet','sorter','hot_deposit'],
+ Storage:['xp_storage','magnet_hopper','item_magnet','sorter','hot_deposit'],
  Workstations:['stone_uncrafter','iron_uncrafter','diamond_uncrafter','netherite_uncrafter','glitched_uncrafter','recipe_storage','unenchanter','stone_xp_recycler','iron_xp_recycler','diamond_xp_recycler','netherite_xp_recycler'],
  Survival:['utility_guide','safari_net','miners_lantern','dirt_slab','grass_slab','farmland_slab','dirt_path_slab','mob_head','lantern_light'],
  Beds:Object.keys(catalog).filter(k=>k.endsWith('_private_bed')),
  Legacy:['multiblock_pickaxe','excavator_shovel']
 };
-const featured=['home_charm','omni_tool','diamond_uncrafter','magnet_hopper','safari_net','portal_pad','utility_guide','bridge_builder','quarry_pickaxe','item_magnet','harvester_hoe','miners_lantern'];
+const featured=['home_charm','xp_storage','stone_xp_recycler','magnet_hopper','omni_tool','diamond_uncrafter','safari_net','portal_pad','utility_guide','bridge_builder','quarry_pickaxe','item_magnet','harvester_hoe','miners_lantern'];
 const order=[...new Set([...featured,...Object.values(groups).flat()])];
 for(const [group,ids] of Object.entries(groups)) for(const id of ids)catalog[id].group=group;
 function describe(key,short,...tips){Object.assign(catalog[key],{short,tips})}
@@ -51,6 +51,7 @@ describe('bridge_builder','Extend a bridge up to eight blocks at once.',
  'Hold the builder in your main hand and building blocks in your offhand. Face along the bridge and right-click the starting block. The line extends at the same height until blocked.',
  'Use planks, stone, cobblestone, dirt, deepslate or cobbled deepslate. Each placed block consumes one material and one of the builder’s 256 durability points.',wear);
 describe('magnet_hopper','Collect loose drops with a range and filter.',
+ 'Look for the red and blue rim. Point the hopper into an XP Recycler to turn eligible drops into experience. Set a filter first to protect gear you want to keep.',
  'Right-click for the five-slot hopper. Sneak and right-click to configure the radius from 0 to 16. Radius 5 covers 11 blocks across each axis, including height.',
  'Place one actual item in the Filter slot to attract that item type. Leave it empty to collect all types. Breaking the hopper drops the filter.',
  'Feed items into an attached container. Power with redstone to disable the hopper. Radius 0 switches off extra attraction but keeps normal hopper intake. The filter does not affect transfers from containers above.');
@@ -69,8 +70,16 @@ tiers.forEach((tier,i)=>{
  const up=i?'Upgrade the '+tiers[i-1]+' station using the grid shown. ':'Start with the basic station. ';
  const next=i<3?'If a recipe exceeds this tier, try the '+tiers[i+1]+' version.':'This is the highest standard tier.';
  describe(tier+'_uncrafter','Recover ingredients from crafted items.',up+'Right-click the station with a crafted item or send inputs through a hopper. Place a chest below to collect the output. '+next,salvage,batches,'For items from other mods, an adjacent Recipe Storage can select a compatible recipe. Built-in items keep their default route.');
- describe(tier+'_xp_recycler','Trade eligible plain items for experience.',up+'Use a plain item on the recycler, or supply items with a hopper. Customized items are left intact. '+next,'Use an Uncrafter instead when you want the ingredients back. The animated pool is decorative.');
+ describe(tier+'_xp_recycler',`Earn ${i+1} XP per item plus an enchantment refund.`,
+  up+`Feed items by hand or hopper. Each eligible item is consumed for ${i+1} XP, plus a grindstone refund for non-curse enchantments. Named and otherwise customized items stay intact.`,
+  'Place XP Storage directly below to bank the points. Without it, XP orbs appear above the recycler. A full tank pauses recycling until you make room.',
+  'Use an Uncrafter to recover materials or an Unenchanter to save enchantments. The animated pool is decorative.');
 });
+describe('xp_storage','Collect XP from a recycler and withdraw it by hand.',
+ 'Place XP Storage directly below an XP Recycler. Leave one side open so you can reach the tank. Feed the recycler by hand or hopper.',
+ 'With an empty hand, right-click the tank to take up to 7 XP points. Sneak-right-click to take all. The message shows how much you took and how much remains.',
+ 'A full tank pauses the recycler. Extra XP from the last item waits in the recycler and can refill the tank immediately after a withdrawal.',
+ 'Mine the tank to move it. The dropped item keeps its XP, even if a piston dislodges it. Lowering the configured capacity also preserves stored points.');
 describe('glitched_uncrafter','Spend XP for a chance at double materials.',
  'Use a Bottle o’ Enchanting to add a charge, up to 64. An uncraft costs a stored charge or one experience level. Each use has a 25% chance to double the recovered materials.',salvage,batches);
 describe('unenchanter','Move enchantments from equipment to books.',
@@ -98,6 +107,7 @@ for(const k of groups.Beds)describe(k,'Set your spawn without adding villager ho
  'Combine a matching regular bed and any sign in any two slots. The bed keeps its color and gains an oak headboard. Sleep or set your spawn as usual.',
  'Private Beds are designed to stay out of villager housing. They do not restrict which players can use them.');
 const lessons=[
+ ['xp','XP Storage','Build a hands-free XP recycler','Place XP Storage on the ground and an XP Recycler directly on top. Aim a Magnet Hopper into the recycler. Sneak-right-click the hopper and set a filter before feeding items you might want to keep.','Stone pays 1 XP per item, iron 2, diamond 3 and netherite 4, plus eligible enchantment refunds. A full tank pauses the recycler and can power a redstone indicator. Empty-hand right-click takes up to 7 points. Sneak-right-click takes all.','xp_storage','magnet_hopper','stone_xp_recycler','iron_xp_recycler','diamond_xp_recycler','netherite_xp_recycler'],
  ['travel','Home Charm','Name and lock a destination','Stand at the spot and sneak-right-click an ordinary block. To label the charm, hold it in your main hand and a named name tag in your offhand. Use a cartography table.','Put the tag away. Use the table again to toggle the lock. A keyhole means the destination is protected from changes. To clear it, unlock it first and sneak-use the table.','home_charm'],
  ['route','Portal Key','Make a two-way route','Place two Portal Pads with two air blocks above each. At home, sneak-use one key on the pad. Carry it to your outpost and use it on that pad to travel home.','Bind a second key at the outpost for the opposite direction. Store both on a Key Ring. Sneak-use the ring in air to cycle destinations.','portal_key','portal_pad','key_ring'],
  ['mining','Diamond Omni Tool','Fell trees and shape copper','In Survival, cut a trunk with an axe or Omni Tool. Built-in felling looks for natural leaves, matching Nether wart canopies or giant mushroom caps. Sneak to cut just one block.','By default, detection stops at 500 logs and trees over 100 logs are left standing after the first cut. A separate FallingTree installation takes precedence. Both Omni Tools also strip logs, remove wax and scrape copper.','omni_tool','iron_omni_tool'],

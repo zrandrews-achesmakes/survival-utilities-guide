@@ -849,6 +849,23 @@ const catalog = {
   ],
   "name": "Yellow Private Bed"
  },
+ "xp_storage": {
+  "id": "survivalutilities:xp_storage",
+  "count": 1,
+  "loose": false,
+  "grid": [
+   "minecraft:iron_ingot",
+   "minecraft:glass",
+   "minecraft:iron_ingot",
+   "minecraft:glass",
+   "minecraft:redstone",
+   "minecraft:glass",
+   "minecraft:iron_ingot",
+   "minecraft:glass",
+   "minecraft:iron_ingot"
+  ],
+  "name": "XP Storage"
+ },
  "mob_head": {
   "id": "survivalutilities:mob_head",
   "name": "Mob Head"
