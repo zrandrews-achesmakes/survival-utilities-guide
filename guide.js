@@ -81,7 +81,7 @@
  function calculator(){
   const tools={Pickaxe:[3,2],Axe:[3,2],Shovel:[1,2],Hoe:[2,2],Sword:[2,1]};
   body.innerHTML=`<div class="lesson calc"><div><div class="row">${icon('diamond_uncrafter')}<h3>What comes back?</h3></div>
-   <p>Choose a plain tool that your station accepts. These estimates use the mod defaults, before any Glitched Uncrafter bonus.</p>
+   <p>Choose a plain tool that your station accepts. Remove enchantments first. Gear enchanted at an anvil can be uncrafted after disenchanting. These estimates use the mod defaults, before any Glitched Uncrafter bonus.</p>
    <label for="tool">Tool</label><select id="tool">${['Iron','Diamond'].flatMap(m=>Object.keys(tools).map(t=>`<option>${m} ${t}</option>`)).join('')}</select>
    <label for="wear">Durability left <output id="pct"></output></label><input id="wear" type="range" min="1" max="100" value="10">
    </div><div><small>Expected return</small><div id="result" aria-live="polite"></div>
